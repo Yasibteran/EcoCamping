@@ -21,6 +21,19 @@ public class Carpa extends Arriendo implements Descontable{
         setImpermeable(impermeable);
     }
 
+    // CONSTRUCTOR SOBRECARGADO DE CARPA
+    public Carpa(Cliente cliente,
+                 int cantidadDias,
+                 String modelo,
+                 String marca,
+                 String codigo,
+                 int capacidadPersonas){
+        this(cliente,cantidadDias,modelo,marca,codigo,capacidadPersonas,false);
+
+
+    }
+
+
     public int getCapacidadPersonas() {
         return capacidadPersonas;
     }

@@ -8,8 +8,7 @@ public class PruebaCarpa {
       //CREACION DE UNA CARPA PARA REALIZAR PRUEBAS
 
      Carpa carpa = new Carpa(cliente,7,"Explorer",
-             "Doite","ARR-0001",4,
-             true);
+             "Doite","ARR-0001",4);
      System.out.println("Codigo: " + carpa.getCodigo());
      System.out.println("Marca: " + carpa.getMarca());
      System.out.println("Modelo: " + carpa.getModelo());
