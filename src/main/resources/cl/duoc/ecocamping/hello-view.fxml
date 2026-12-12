@@ -30,8 +30,8 @@
     <HBox spacing="10">
         <Button text="Nuevo arriendo"/>
         <Button text="Editar"/>
-        <Button text="Eliminar"/>
-        <Button text="Avanzar estado"/>
+        <Button text="Eliminar" onAction="#eliminarArriendo"/>
+        <Button text="Avanzar estado" onAction="#avanzarEstado"/>
     </HBox>
 
 </VBox>

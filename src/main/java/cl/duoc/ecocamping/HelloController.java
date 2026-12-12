@@ -96,4 +96,64 @@ public class HelloController {
             }
         }
     }
+    // ELIMINAR UN ARRIENDO
+    @FXML
+    private void eliminarArriendo() {
+        Arriendo seleccionado = tablaArriendos
+                .getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarMensaje("Seleccione un arriendo");
+            return;
+        }
+
+        if (seleccionado.getEstado().equals("Devuelto")) {
+            mostrarMensaje("No se puede eliminar un arriendo devuelto");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminacion");
+        confirmacion.setHeaderText("Desea eliminar el arriendo?");
+
+        if (confirmacion.showAndWait().orElse(ButtonType.CANCEL)
+                == ButtonType.OK) {
+            try {
+                repository.eliminar(seleccionado.getCodigo());
+                cargarTabla();
+            } catch (RuntimeException e) {
+                mostrarMensaje(e.getMessage());
+            }
+        }
+    }
+
+    // AVANZAR ESTADO DEL ARRIENDO
+    @FXML
+    private void avanzarEstado() {
+        Arriendo seleccionado = tablaArriendos
+                .getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarMensaje("Seleccione un arriendo");
+            return;
+        }
+
+        try {
+            seleccionado.avanzarEstado();
+            repository.actualizar(seleccionado);
+            cargarTabla();
+        } catch (RuntimeException e) {
+            mostrarMensaje(e.getMessage());
+            cargarTabla();
+        }
+    }
+
+    // MOSTRAR MENSAJES AL USUARIO
+    private void mostrarMensaje(String mensaje) {
+        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
+        alerta.setTitle("EcoCamping");
+        alerta.setHeaderText(null);
+        alerta.setContentText(mensaje);
+        alerta.showAndWait();
+    }
 }
