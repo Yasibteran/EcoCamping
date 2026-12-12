@@ -4,7 +4,7 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox spacing="15"
+<VBox spacing="15" stylesheets="@estilos.css"
       xmlns:fx="http://javafx.com/fxml"
       fx:controller="cl.duoc.ecocamping.HelloController">
 
@@ -19,17 +19,18 @@
 
     <TableView fx:id="tablaArriendos" VBox.vgrow="ALWAYS">
         <columns>
-            <TableColumn fx:id="colCodigo" text="Codigo" prefWidth="140"/>
-            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="160"/>
-            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="230"/>
-            <TableColumn fx:id="colEstado" text="Estado" prefWidth="160"/>
-            <TableColumn fx:id="colTotal" text="Total" prefWidth="180"/>
+            <TableColumn fx:id="colCodigo" text="Codigo" prefWidth="120"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="130"/>
+            <TableColumn fx:id="colCapacidad" text="Capacidad" prefWidth="100"/>
+            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="210"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="140"/>
+            <TableColumn fx:id="colTotal" text="Total" prefWidth="160"/>
         </columns>
     </TableView>
 
     <HBox spacing="10">
-        <Button text="Nuevo arriendo"/>
-        <Button text="Editar"/>
+        <Button text="Nuevo arriendo" onAction="#nuevoArriendo"/>
+        <Button text="Editar" onAction="#editarArriendo"/>
         <Button text="Eliminar" onAction="#eliminarArriendo"/>
         <Button text="Avanzar estado" onAction="#avanzarEstado"/>
     </HBox>

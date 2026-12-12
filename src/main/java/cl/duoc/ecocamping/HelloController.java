@@ -2,11 +2,17 @@
 package cl.duoc.ecocamping;
 
 import cl.duoc.ecocamping.model.Arriendo;
+import cl.duoc.ecocamping.model.Carpa;
 import cl.duoc.ecocamping.model.Descontable;
 import cl.duoc.ecocamping.repository.ArriendoRepository;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
+import java.io.IOException;
 
 
 public class HelloController {
@@ -22,6 +28,9 @@ public class HelloController {
 
     @FXML
     private TableColumn<Arriendo, String> colTipo;
+
+    @FXML
+    private TableColumn<Arriendo, String> colCapacidad;
 
     @FXML
     private TableColumn<Arriendo, String> colCliente;
@@ -44,7 +53,16 @@ public class HelloController {
         colTipo.setCellValueFactory(dato ->
                 new SimpleStringProperty(
                         dato.getValue().getClass().getSimpleName()));
+        colCapacidad.setCellValueFactory(dato -> {
+            if (dato.getValue() instanceof Carpa) {
+                Carpa carpa = (Carpa) dato.getValue();
 
+                return new SimpleStringProperty(
+                        String.valueOf(carpa.getCapacidadPersonas()));
+            }
+
+            return new SimpleStringProperty("-");
+        });
         colCliente.setCellValueFactory(dato ->
                 new SimpleStringProperty(
                         dato.getValue().getCliente().getNombreCompleto()));
@@ -155,5 +173,64 @@ public class HelloController {
         alerta.setHeaderText(null);
         alerta.setContentText(mensaje);
         alerta.showAndWait();
+    }
+    // ABRIR FORMULARIO DE NUEVO ARRIENDO
+    @FXML
+    private void nuevoArriendo() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("formulario-arriendo.fxml"));
+
+            Stage ventana = new Stage();
+
+            ventana.setTitle("EcoCamping - Nuevo arriendo");
+            ventana.setScene(new Scene(loader.load()));
+            FormularioArriendoController controller = loader.getController();
+            controller.setRepository(repository);
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.showAndWait();
+
+            cargarTabla();
+
+        } catch (IOException e) {
+            mostrarMensaje("Error al abrir el formulario");
+        }
+    }
+    // EDITAR EL ARRIENDO SELECCIONADO
+    @FXML
+    private void editarArriendo() {
+        Arriendo seleccionado = tablaArriendos
+                .getSelectionModel().getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarMensaje("Seleccione un arriendo");
+            return;
+        }
+
+        if (seleccionado.getEstado().equals("Devuelto")) {
+            mostrarMensaje("No se puede editar un arriendo devuelto");
+            return;
+        }
+
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("formulario-arriendo.fxml"));
+
+            Stage ventana = new Stage();
+            ventana.setTitle("EcoCamping - Editar arriendo");
+            ventana.setScene(new Scene(loader.load()));
+
+            FormularioArriendoController controller = loader.getController();
+            controller.setRepository(repository);
+            controller.cargarArriendo(seleccionado);
+
+            ventana.initModality(Modality.APPLICATION_MODAL);
+            ventana.showAndWait();
+
+            cargarTabla();
+
+        } catch (IOException e) {
+            mostrarMensaje("Error al abrir el formulario");
+        }
     }
 }

@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="10" prefWidth="550" stylesheets="@estilos.css"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="cl.duoc.ecocamping.FormularioArriendoController">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Registro de arriendo"/>
+
+    <Label text="Datos del arriendo"/>
+
+    <TextField fx:id="txtCodigo"
+               promptText="Codigo ARR-0001"/>
+
+    <TextField fx:id="txtMarca"
+               promptText="Marca"/>
+
+    <TextField fx:id="txtModelo"
+               promptText="Modelo"/>
+
+    <TextField fx:id="txtDias"
+               promptText="Cantidad de dias"/>
+
+    <ComboBox fx:id="cmbTipo"
+              promptText="Tipo de arriendo"/>
+
+    <Separator/>
+
+    <Label text="Datos de la carpa"/>
+
+    <TextField fx:id="txtCapacidad"
+               promptText="Capacidad de personas"
+               disable="true"/>
+
+    <CheckBox fx:id="chkImpermeable"
+              text="Impermeable"
+              disable="true"/>
+
+    <Label text="Datos del saco de dormir"/>
+
+    <TextField fx:id="txtTemperatura"
+               promptText="Temperatura minima"
+               disable="true"/>
+
+    <ComboBox fx:id="cmbMaterial"
+              promptText="Material"
+              disable="true"/>
+
+    <Separator/>
+
+    <Label text="Datos del cliente"/>
+
+    <ComboBox fx:id="cmbCliente"
+              promptText="Seleccionar cliente existente"/>
+
+    <CheckBox fx:id="chkNuevoCliente"
+              text="Registrar nuevo cliente"/>
+
+    <TextField fx:id="txtCodigoCliente"
+               promptText="Codigo del cliente"
+               disable="true"/>
+
+    <TextField fx:id="txtNombreCliente"
+               promptText="Nombre completo"
+               disable="true"/>
+
+    <TextField fx:id="txtTelefono"
+               promptText="Telefono"
+               disable="true"/>
+
+    <HBox spacing="10">
+        <Button text="Guardar" onAction="#guardar"/>
+        <Button text="Cancelar" onAction="#cancelar"/>
+    </HBox>
+
+</>

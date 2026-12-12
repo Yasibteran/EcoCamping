@@ -3,14 +3,18 @@ package cl.duoc.ecocamping.repository;
 import cl.duoc.ecocamping.dao.ArriendoDAO;
 import cl.duoc.ecocamping.model.Arriendo;
 import java.util.ArrayList;
+import cl.duoc.ecocamping.dao.ClienteDAO;
+import cl.duoc.ecocamping.model.Cliente;
 
 public class ArriendoRepository {
     // ATRIBUTO PARA ACCEDER AL DAO
     private final ArriendoDAO dao;
+    private final ClienteDAO clienteDAO;
 
     // CONSTRUCTOR DEL REPOSITORY
-    public ArriendoRepository(ArriendoDAO dao) {
+    public ArriendoRepository(ArriendoDAO dao, ClienteDAO clienteDAO) {
         this.dao = dao;
+        this.clienteDAO = clienteDAO;
     }
 
     // REGISTRAR UN ARRIENDO
@@ -61,5 +65,14 @@ public class ArriendoRepository {
         }
 
         throw new IllegalArgumentException("Arriendo no encontrado");
+    }
+    // OBTENER CLIENTES REGISTRADOS
+    public ArrayList<Cliente> obtenerClientes() {
+        return clienteDAO.obtenerTodos();
+    }
+
+    // REGISTRAR UN CLIENTE
+    public void insertarCliente(Cliente cliente) {
+        clienteDAO.insertar(cliente);
     }
 }

@@ -47,13 +47,9 @@ public class Cliente {
         }
         this.telefono = telefono;
     }
-    // METODO QUE REPRESENTA LOS DATOS DEL CLIENTE COMO TEXTO
+    // Muestra solo el nombre del cliente
     @Override
     public String toString() {
-        return "Cliente{" +
-                "codigo='" + codigo + '\'' +
-                ", nombreCompleto='" + nombreCompleto + '\'' +
-                ", telefono='" + telefono + '\'' +
-                '}';
+        return nombreCompleto;
     }
 }
