@@ -1,16 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
-<?import javafx.scene.control.Button?>
-<VBox alignment="CENTER" spacing="20.0" xmlns:fx="http://javafx.com/fxml"
+<VBox spacing="15"
+      xmlns:fx="http://javafx.com/fxml"
       fx:controller="cl.duoc.ecocamping.HelloController">
+
     <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+        <Insets top="20" right="20" bottom="20" left="20"/>
     </padding>
 
-    <Label fx:id="welcomeText"/>
-    <Button text="Hello!" onAction="#onHelloButtonClick"/>
+    <Label text="EcoCamping - Gestion de Arriendos"/>
+
+    <TextField fx:id="txtBuscar"
+               promptText="Buscar por codigo o cliente"/>
+
+    <TableView fx:id="tablaArriendos" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colCodigo" text="Codigo" prefWidth="140"/>
+            <TableColumn fx:id="colTipo" text="Tipo" prefWidth="160"/>
+            <TableColumn fx:id="colCliente" text="Cliente" prefWidth="230"/>
+            <TableColumn fx:id="colEstado" text="Estado" prefWidth="160"/>
+            <TableColumn fx:id="colTotal" text="Total" prefWidth="180"/>
+        </columns>
+    </TableView>
+
+    <HBox spacing="10">
+        <Button text="Nuevo arriendo"/>
+        <Button text="Editar"/>
+        <Button text="Eliminar"/>
+        <Button text="Avanzar estado"/>
+    </HBox>
+
 </VBox>
